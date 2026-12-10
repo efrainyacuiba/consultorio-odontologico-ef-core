@@ -1,0 +1,21 @@
+digraph G { rankdir=LR; node [shape=record,fontname="Helvetica",fontsize=10,style=filled,fillcolor="#eaf3fa"];
+Usuarios [label="{Usuarios|PK Id\lNombre\lEmail (unico)\lPasswordHash\lRol\lActivo\l}"];
+Odontologos [label="{Odontologos|PK Id\lFK UsuarioId (null, unico)\lNombre, Apellido\lEmail (unico)\lEspecialidad\lActivo\l}"];
+HorariosAtencion [label="{HorariosAtencion|PK Id\lFK OdontologoId\lDiaSemana (1-7)\lHoraInicio, HoraFin\l}"];
+Pacientes [label="{Pacientes|PK Id\lCi (unico)\lNombre, Apellido\lFechaNacimiento\lTelefono, Email, Direccion\l}"];
+HistorialesClinicos [label="{HistorialesClinicos|PK Id\lFK PacienteId (unico)\lAntecedentes\l}"];
+Citas [label="{Citas|PK Id\lFK PacienteId\lFK OdontologoId\lInicio, Fin, Bloques\lEstado\lReprogramaciones, Motivo\l}"];
+TiposTratamiento [label="{TiposTratamiento|PK Id\lNombre (unico)\lEspecialidad (null)\lCostoReferencial decimal(18,2)\lActivo\l}"];
+Tratamientos [label="{Tratamientos|PK Id\lFK CitaId\lFK HistorialClinicoId\lFK TipoTratamientoId (null)\lDescripcion\lCosto decimal(18,2)\l}"];
+Pagos [label="{Pagos|PK Id\lFK PacienteId\lFK CitaId (null)\lMonto decimal(18,2)\lFechaPago, Metodo\l}"];
+Usuarios -> Odontologos [label="1:0..1",fontsize=9];
+Odontologos -> HorariosAtencion [label="1:N",fontsize=9];
+Odontologos -> Citas [label="1:N",fontsize=9];
+Pacientes -> Citas [label="1:N",fontsize=9];
+Pacientes -> HistorialesClinicos [label="1:1",fontsize=9];
+Pacientes -> Pagos [label="1:N",fontsize=9];
+Citas -> Tratamientos [label="1:N",fontsize=9];
+HistorialesClinicos -> Tratamientos [label="1:N",fontsize=9];
+TiposTratamiento -> Tratamientos [label="1:N",fontsize=9];
+Citas -> Pagos [label="1:N",fontsize=9];
+}
